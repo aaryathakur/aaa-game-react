@@ -1,0 +1,687 @@
+@import "tailwindcss";
+
+/* ─── CUSTOM THEME TOKENS ─────────────────────────────────────── */
+@theme {
+  --color-neon-blue: #00d4ff;
+  --color-neon-purple: #bf00ff;
+  --color-neon-pink: #ff0080;
+  --color-neon-green: #00ff88;
+  --color-neon-orange: #ff6600;
+  --color-neon-yellow: #ffff00;
+  --color-dark-900: #030308;
+  --color-dark-800: #06060f;
+  --color-dark-700: #0a0a1a;
+  --color-dark-600: #0f0f25;
+  --color-dark-500: #141432;
+  --color-cyber-gray: #1a1a2e;
+  --color-panel: rgba(10, 10, 26, 0.85);
+
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+/* ─── GLOBAL RESET ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  /* Locomotive scroll handles this */
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #030308;
+  color: #e0e0ff;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─────────────────────────────────────────────── */
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: #00d4ff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, background 0.2s ease;
+  box-shadow: 0 0 15px #00d4ff, 0 0 30px #00d4ff44;
+  mix-blend-mode: screen;
+}
+
+.cursor-trail {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #00d4ff55;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030308;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#00d4ff, #bf00ff);
+  border-radius: 4px;
+}
+
+/* ─── NEON TEXT EFFECTS ─────────────────────────────────────────── */
+.neon-text-blue {
+  color: #00d4ff;
+  text-shadow:
+    0 0 7px #00d4ff,
+    0 0 10px #00d4ff,
+    0 0 21px #00d4ff,
+    0 0 42px #0fa,
+    0 0 82px #0fa,
+    0 0 92px #0fa;
+}
+
+.neon-text-purple {
+  color: #bf00ff;
+  text-shadow:
+    0 0 7px #bf00ff,
+    0 0 10px #bf00ff,
+    0 0 21px #bf00ff,
+    0 0 42px #bf00ff;
+}
+
+.neon-text-pink {
+  color: #ff0080;
+  text-shadow:
+    0 0 7px #ff0080,
+    0 0 10px #ff0080,
+    0 0 21px #ff0080,
+    0 0 42px #ff0080;
+}
+
+/* ─── GLITCH ANIMATION ──────────────────────────────────────────── */
+.glitch {
+  position: relative;
+  animation: glitch 3s infinite;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  color: #00d4ff;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  animation: glitch-before 3s infinite;
+  text-shadow: 2px 0 #00d4ff;
+}
+
+.glitch::after {
+  color: #ff0080;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  animation: glitch-after 3s infinite;
+  text-shadow: -2px 0 #ff0080;
+}
+
+@keyframes glitch {
+
+  0%,
+  100% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    transform: translate(2px, -2px);
+  }
+
+  60% {
+    transform: translate(-1px, 1px);
+  }
+
+  80% {
+    transform: translate(1px, -1px);
+  }
+}
+
+@keyframes glitch-before {
+
+  0%,
+  100% {
+    transform: translate(0);
+    opacity: 0.8;
+  }
+
+  10% {
+    transform: translate(-3px, -2px);
+    opacity: 0.9;
+  }
+
+  20% {
+    transform: translate(3px);
+    clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+  }
+
+  40% {
+    transform: translate(-3px, -2px);
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+  }
+
+  60% {
+    transform: translate(2px, 1px);
+    clip-path: polygon(0 0, 100% 0, 100% 20%, 0 20%);
+  }
+
+  80% {
+    transform: translate(0);
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+}
+
+@keyframes glitch-after {
+
+  0%,
+  100% {
+    transform: translate(0);
+    opacity: 0.8;
+  }
+
+  15% {
+    transform: translate(3px, 2px);
+    opacity: 0.9;
+  }
+
+  35% {
+    transform: translate(-3px);
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+
+  55% {
+    transform: translate(3px, 2px);
+    clip-path: polygon(0 70%, 100% 70%, 100% 100%, 0 100%);
+  }
+
+  75% {
+    transform: translate(-2px, -1px);
+    clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+  }
+}
+
+/* ─── SCAN LINE EFFECT ──────────────────────────────────────────── */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 212, 255, 0.015) 2px,
+      rgba(0, 212, 255, 0.015) 4px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── NEON BORDER CARDS ─────────────────────────────────────────── */
+.neon-card {
+  background: rgba(10, 10, 26, 0.8);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.neon-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.neon-card:hover {
+  border-color: rgba(0, 212, 255, 0.8);
+  box-shadow:
+    0 0 20px rgba(0, 212, 255, 0.3),
+    0 0 60px rgba(0, 212, 255, 0.15),
+    inset 0 0 20px rgba(0, 212, 255, 0.05);
+  transform: translateY(-4px) scale(1.01);
+}
+
+.neon-card:hover::before {
+  opacity: 1;
+}
+
+/* ─── NEON BUTTON ────────────────────────────────────────────────── */
+.neon-btn {
+  position: relative;
+  padding: 14px 40px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: 1px solid #00d4ff;
+  background: transparent;
+  color: #00d4ff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+
+.neon-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.neon-btn:hover {
+  background: rgba(0, 212, 255, 0.15);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.5), 0 0 60px rgba(0, 212, 255, 0.2);
+  color: #fff;
+}
+
+.neon-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.neon-btn-primary {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(191, 0, 255, 0.2));
+  border-color: #00d4ff;
+  padding: 18px 56px;
+  font-size: 1rem;
+}
+
+.neon-btn-primary:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(191, 0, 255, 0.4));
+  box-shadow:
+    0 0 30px rgba(0, 212, 255, 0.6),
+    0 0 90px rgba(191, 0, 255, 0.3);
+}
+
+/* ─── SECTION BASE ──────────────────────────────────────────────── */
+.section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── PARTICLE CANVAS ───────────────────────────────────────────── */
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── STAT BARS ─────────────────────────────────────────────────── */
+.stat-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d4ff, #bf00ff);
+  border-radius: 2px;
+  position: relative;
+}
+
+.stat-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 8px;
+  height: 8px;
+  background: #00d4ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00d4ff;
+}
+
+/* ─── NOISE OVERLAY ─────────────────────────────────────────────── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* ─── VIGNETTE ──────────────────────────────────────────────────── */
+.vignette {
+  background: radial-gradient(ellipse at center,
+      transparent 40%,
+      rgba(3, 3, 8, 0.6) 100%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── CORNER DECORATIONS ────────────────────────────────────────── */
+.corner-deco {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: #00d4ff;
+  border-style: solid;
+  opacity: 0.6;
+}
+
+.corner-deco-tl {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.corner-deco-tr {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.corner-deco-bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.corner-deco-br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* ─── FLOATING ANIMATION ────────────────────────────────────────── */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 60px rgba(0, 212, 255, 0.8), 0 0 120px rgba(0, 212, 255, 0.3);
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes data-stream {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes flicker {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  93% {
+    opacity: 0.4;
+  }
+
+  94% {
+    opacity: 1;
+  }
+
+  96% {
+    opacity: 0.3;
+  }
+
+  97% {
+    opacity: 1;
+  }
+}
+
+@keyframes countdown-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    color: #00d4ff;
+  }
+
+  50% {
+    transform: scale(1.05);
+    color: #fff;
+    text-shadow: 0 0 30px #00d4ff, 0 0 60px #00d4ff;
+  }
+}
+
+/* ─── NAV ────────────────────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(224, 224, 255, 0.7);
+  transition: color 0.3s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #00d4ff;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 8px #00d4ff;
+}
+
+.nav-link:hover {
+  color: #00d4ff;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ─── GRID LINES BACKGROUND ─────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── SECTION DIVIDERS ──────────────────────────────────────────── */
+.section-divider {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00d4ff, #bf00ff, transparent);
+  margin: 0;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+/* ─── CHARACTER CARD SPECIFIC ───────────────────────────────────── */
+.character-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(10, 10, 26, 0.5) 0%, rgba(3, 3, 8, 0.9) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.character-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0, 212, 255, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.character-card:hover {
+  border-color: rgba(0, 212, 255, 0.7);
+  box-shadow:
+    0 0 30px rgba(0, 212, 255, 0.2),
+    0 0 80px rgba(0, 212, 255, 0.1),
+    inset 0 0 30px rgba(0, 212, 255, 0.05);
+  transform: translateY(-10px) scale(1.02);
+}
+
+.character-card:hover::before {
+  opacity: 1;
+}
+
+/* ─── WEAPON CARD ────────────────────────────────────────────────── */
+.weapon-card {
+  position: relative;
+  background: rgba(10, 10, 26, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+.weapon-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00d4ff, #bf00ff);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.weapon-card:hover {
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+  transform: translateY(-6px);
+}
+
+.weapon-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* ─── HERO GRADIENT OVERLAY ─────────────────────────────────────── */
+.hero-gradient {
+  background: linear-gradient(135deg,
+      rgba(3, 3, 8, 0.9) 0%,
+      rgba(10, 10, 26, 0.7) 40%,
+      transparent 60%,
+      rgba(3, 3, 8, 0.8) 100%);
+}
+
+/* ─── LOADING SCREEN ─────────────────────────────────────────────── */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #030308;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  .glitch::before,
+  .glitch::after {
+    display: none;
+  }
+
+  .neon-btn-primary {
+    padding: 14px 36px;
+    font-size: 0.85rem;
+  }
+}
